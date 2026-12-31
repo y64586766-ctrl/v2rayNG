@@ -27,6 +27,7 @@ android {
         targetSdk = 37
         versionCode = 769
         versionName = "2.4.9"
+                buildConfigField("String", "MAYA_KEY", "\"${System.getenv("MAYA_KEY") ?: ""}\"")
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
         splits {
