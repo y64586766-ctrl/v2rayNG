@@ -1,0 +1,55 @@
+name: Add Maya Lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Protect locked profiles
+        run: |
+          python3 - <<'PY'
+          base = "V2rayNG/app/src/main/java/com/v2ray/ang/"
+
+          def patch(name, old, new):
+              path = base + name
+              text = open(path, encoding="utf-8").read()
+              if text.count(old) != 1:
+                  raise SystemExit("Cannot patch " + name + ": " + old)
+              open(path, "w", encoding="utf-8").write(text.replace(old, new))
+
+          # No copy or QR code for locked profiles
+          patch("handler/AngConfigManager.kt",
+                'val config = MmkvManager.decodeServerConfig(guid) ?: return ""',
+                'val config = MmkvManager.decodeServerConfig(guid) ?: return ""\n            if (config.locked == true) return ""')
+          patch("handler/AngConfigManager.kt",
+                'if (guid == null) return -1',
+                'if (guid == null) return -1\n            if (MmkvManager.decodeServerConfig(guid)?.locked == true) return -1')
+          # Hide the server address in the list
+          patch("handler/AngConfigManager.kt",
+                '// Hide xxx:xxx:***/xxx.xxx.xxx.***',
+                'if (profile.locked == true) return "\U0001F512 Locked"\n        // Hide xxx:xxx:***/xxx.xxx.xxx.***')
+          # No editing (phone and TV)
+          patch("ui/mobile/main/MainActivity.kt",
+                'private fun editServer(guid: String, profile: ProfileItem) {',
+                'private fun editServer(guid: String, profile: ProfileItem) {\n        if (profile.locked == true) {\n            android.widget.Toast.makeText(this, "This config is locked", android.widget.Toast.LENGTH_SHORT).show()\n            return\n        }')
+          patch("ui/tv/main/TvMainActivity.kt",
+                'val type = when (action) {',
+                'if ((action as? MainAction.EditServer)?.profile?.locked == true) return@TvMainScreen\n                val type = when (action) {')
+          # Expiry check and no config in the app log
+          patch("core/CoreServiceManager.kt",
+                'LogUtil.i(AppConfig.TAG, "StartCore-Manager: Starting core loop for ${config.remarks}")',
+                'val expiresAt = config.expiresAt ?: 0L\n        if (expiresAt > 0 && System.currentTimeMillis() >= expiresAt) error("This .maya config has expired")\n        LogUtil.i(AppConfig.TAG, "StartCore-Manager: Starting core loop for ${config.remarks}")')
+          patch("core/CoreServiceManager.kt",
+                'LogUtil.d(AppConfig.TAG, result.content)',
+                'if (config.locked != true) LogUtil.d(AppConfig.TAG, result.content)')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Protect locked .maya profiles"
+          git push
