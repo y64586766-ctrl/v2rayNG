@@ -20,7 +20,8 @@ android {
     ndkVersion = providers.gradleProperty("NDK_VERSION").getOrElse("30.0.16248370")
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "com.mayanets.vpn"
+
 
         minSdk = 24
         targetSdk = 37
