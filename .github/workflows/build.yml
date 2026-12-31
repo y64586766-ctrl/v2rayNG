@@ -17,8 +17,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      NDK_VERSION: '30.0.16248370'
-
+      NDK_VERSION: '30.0.16248370'                                                                                                                                                                                            
+        MAYA_KEY: ${{ secrets.MAYA_KEY }}
     steps:
     - name: Checkout code
       uses: actions/checkout@v7
