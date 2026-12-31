@@ -240,6 +240,10 @@ open class MainActivity : HelperBaseComponentActivity() {
     }
 
     private fun editServer(guid: String, profile: ProfileItem) {
+        if (profile.locked == true) {
+            android.widget.Toast.makeText(this, "This config is locked", android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
         val activityClass = when (profile.configType) {
             EConfigType.CUSTOM, EConfigType.CUSTOM_OUTBOUND -> ServerCustomConfigActivity::class.java
             EConfigType.POLICYGROUP -> ServerGroupActivity::class.java

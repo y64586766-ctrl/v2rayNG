@@ -48,6 +48,7 @@ class TvMainActivity : MainActivity() {
         val scrollSpec = remember(platform) { PixelAlignedBringIntoViewSpec(platform) }
         CompositionLocalProvider(LocalBringIntoViewSpec provides scrollSpec) {
             TvMainScreen(mainViewModel, { action ->
+                if ((action as? MainAction.EditServer)?.profile?.locked == true) return@TvMainScreen
                 val type = when (action) {
                     MainAction.ImportQRcode -> return@TvMainScreen qrScanner.launch(Unit)
                     is MainAction.ImportManually -> EConfigType.fromInt(action.type)
