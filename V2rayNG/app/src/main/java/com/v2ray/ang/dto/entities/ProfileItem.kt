@@ -91,6 +91,11 @@ data class ProfileItem(
     var proxyChainProfileList: List<String>? = null,
 
     var browserDialerMode: String? = null,
+
+    // .maya lock settings
+    var locked: Boolean? = null,
+    var expiresAt: Long? = null,
+    var lockNote: String? = null,
 ) {
 
     companion object {
@@ -119,6 +124,7 @@ data class ProfileItem(
      * - addedTime
      * - remarks
      * - description
+     * - lockNote
      *
      * All other fields, including configType, are included in the comparison.
      *
@@ -130,6 +136,7 @@ data class ProfileItem(
             subscriptionId = "",
             addedTime = 0L,
             remarks = "",
-            description = null
+            description = null,
+            lockNote = null
         )
 }
