@@ -12,7 +12,6 @@
             android:action="android.intent.action.VIEW"
             android:targetClass="com.v2ray.ang.ui.shortcut.ScSwitchActivity"
             android:targetPackage="com.mayanets.vpn" />
-
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
     <shortcut
@@ -27,7 +26,6 @@
             android:action="android.intent.action.VIEW"
             android:targetClass="com.v2ray.ang.ui.shortcut.ScScannerActivity"
             android:targetPackage="com.mayanets.vpn" />
-
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
     <shortcut
@@ -40,9 +38,8 @@
 
         <intent
             android:action="android.intent.action.VIEW"
+            android:targetClass="com.v2ray.ang.ui.shortcut.ScStartActivity"
             android:targetPackage="com.mayanets.vpn" />
-
-            android:targetPackage="com.v2ray.ang" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
     <shortcut
@@ -55,9 +52,8 @@
 
         <intent
             android:action="android.intent.action.VIEW"
+            android:targetClass="com.v2ray.ang.ui.shortcut.ScStopActivity"
             android:targetPackage="com.mayanets.vpn" />
-
-            android:targetPackage="com.v2ray.ang" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
 </shortcuts>
