@@ -17,8 +17,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      NDK_VERSION: '30.0.16248370'                                                                                                                                                                                            
-        MAYA_KEY: ${{ secrets.MAYA_KEY }}
+      NDK_VERSION: '30.0.16248370'
+      MAYA_KEY: ${{ secrets.MAYA_KEY }}
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v7
@@ -52,7 +53,7 @@ jobs:
       if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
       run: |
         bash compile-hevtun.sh
-    
+
     - name: Save libhevtun
       if: steps.cache-libhevtun-restore.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
@@ -106,7 +107,7 @@ jobs:
         chmod 755 gradlew
         ./gradlew licenseFdroidReleaseReport -PNDK_VERSION="$NDK_VERSION"
         ./gradlew assembleRelease -PNDK_VERSION="$NDK_VERSION" -Pandroid.injected.signing.store.file=${{ steps.android_keystore.outputs.filePath }} -Pandroid.injected.signing.store.password=${{ secrets.APP_KEYSTORE_PASSWORD }} -Pandroid.injected.signing.key.alias=${{ secrets.APP_KEYSTORE_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.APP_KEY_PASSWORD }}
-    
+
     - name: Upload arm64-v8a APK
       uses: actions/upload-artifact@v7
       if: ${{  success() }}
