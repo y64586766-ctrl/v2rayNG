@@ -1,0 +1,46 @@
+name: Add Maya Menu
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Add Maya Files to the menu
+        run: |
+          python3 - <<'PY'
+          base = "V2rayNG/app/src/main/"
+          code = base + "java/com/v2ray/ang/ui/mobile/main/"
+
+          def patch(path, old, new):
+              text = open(path, encoding="utf-8").read()
+              if text.count(old) != 1:
+                  raise SystemExit("Cannot patch " + path + ": " + old)
+              open(path, "w", encoding="utf-8").write(text.replace(old, new))
+
+          drawer = code + "component/MainDrawer.kt"
+          patch(drawer,
+                'Subscriptions(R.drawable.ic_subscriptions_24dp, R.string.title_sub_setting),',
+                'Subscriptions(R.drawable.ic_subscriptions_24dp, R.string.title_sub_setting),\n    MayaFiles(R.drawable.ic_file_24dp, R.string.title_maya_files),')
+          patch(drawer,
+                'MainDestination.Subscriptions,\n',
+                'MainDestination.Subscriptions,\n    MainDestination.MayaFiles,\n')
+          patch(code + "MainActivity.kt",
+                'MainDestination.Subscriptions -> Intent(this, SubSettingActivity::class.java)',
+                'MainDestination.Subscriptions -> Intent(this, SubSettingActivity::class.java)\n            MainDestination.MayaFiles -> Intent(this, com.v2ray.ang.ui.mobile.MayaActivity::class.java)')
+          patch(base + "res/values/strings.xml",
+                '</resources>',
+                '    <string name="title_maya_files" translatable="false">Maya Files</string>\n</resources>')
+          patch(base + "AndroidManifest.xml",
+                '</application>',
+                '    <activity\n            android:name=".ui.mobile.MayaActivity"\n            android:configChanges="orientation|screenSize|keyboardHidden"\n            android:exported="false"\n            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />\n    </application>')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Add Maya Files menu"
+          git push
