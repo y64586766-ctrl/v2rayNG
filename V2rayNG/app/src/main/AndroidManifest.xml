@@ -432,6 +432,11 @@
                 android:resource="@xml/cache_paths" />
         </provider>
 
+        <activity
+            android:name=".ui.mobile.MayaActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
     </application>
 
 </manifest>
