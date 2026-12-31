@@ -1,0 +1,20 @@
+name: Rename App
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Change app name
+        run: |
+          sed -i '/name="app_name"/s/v2rayNG/Maya Net VPN/' V2rayNG/app/src/*/res/values*/strings.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Rename app to Maya Net VPN"
+          git push
